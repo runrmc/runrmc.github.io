@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NBA Game Prediction vs. Kalshi Prediction Markets | Ryan McCurry</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+
+    .back-link {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: #555;
+      text-decoration: none;
+      margin-bottom: 30px;
+      letter-spacing: 0.02em;
+    }
+    .back-link:hover { color: #222; }
+    .back-link::before { content: '← '; }
+
+    .toc { margin: 30px 0 0; }
+    .toc-inner {
+      border: 1px solid #eee;
+      padding: 20px 24px;
+    }
+    .toc-inner p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+    .toc-inner ol {
+      padding-left: 18px;
+      margin: 0;
+    }
+    .toc-inner ol li { margin-bottom: 6px; }
+    .toc-inner ol li a {
+      font-size: 0.92rem;
+      color: #555;
+      text-decoration: none;
+    }
+    .toc-inner ol li a:hover {
+      color: #222;
+      text-decoration: underline;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      color: #555;
+      border: 1px solid #ddd;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: 'Georgia', serif;
+    }
+
+    .project-section { padding: 60px 0 10px; }
+    .project-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+    .project-section p {
+      color: #444;
+      margin-bottom: 16px;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 32px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    .stat {
+      flex: 1;
+      min-width: 130px;
+      border-left: 2px solid #222;
+      padding-left: 14px;
+    }
+    .stat .number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #222;
+      line-height: 1.2;
+    }
+    .stat .label {
+      font-size: 0.82rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    .insight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .insight-list li {
+      padding: 16px 20px;
+      border-left: 2px solid #222;
+      margin-bottom: 14px;
+      background: #fafafa;
+      color: #444;
+      font-size: 0.95rem;
+    }
+    .insight-list li strong {
+      display: block;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .viz-block { margin: 40px 0; }
+    .viz-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+    .screenshot {
+      display: block;
+      margin: 16px auto 0;
+      max-width: 90%;
+      border: 1px solid #eee;
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .page-end { padding-bottom: 100px; }
+
+    .skill-bullets {
+      padding-left: 20px;
+      margin: 0 0 16px;
+      color: #444;
+    }
+    .skill-bullets li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .skill-bullets li strong { color: #222; }
+
+    .takeaway-note {
+      color: #444;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+    .takeaway-note strong { color: #222; font-style: normal; }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Ryan McCurry</span>
+    <ul>
+      <li><a href="../index.html#about">Home</a></li>
+      <li><a href="../index.html#projects">Projects &amp; Coursework</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+    </ul>
+  </nav>
+
+  <div style="max-width: 800px; margin: 0 auto; padding: 80px 20px 0;">
+
+    <a href="../index.html#projects" class="back-link">Back to Projects</a>
+
+    <h1 style="font-size: 2.2rem; margin-bottom: 10px;">NBA Game Prediction vs. Kalshi Prediction Markets</h1>
+    <p style="font-size: 1rem; color: #777; font-style: italic; margin-bottom: 30px;">
+      Milestone II &nbsp;·&nbsp; University of Michigan &nbsp;·&nbsp; Fall 2026 &nbsp;·&nbsp; Ryan McCurry, Bradley Hofmeister, and Chris Halvonik
+    </p>
+
+    <div class="toc">
+      <div class="toc-inner">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#takeaway">What This Means For You</a></li>
+          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#takeaways">Main Takeaways</a></li>
+          <li><a href="#limitations">Limitations &amp; Next Steps</a></li>
+          <li><a href="#deliverables">Deliverables</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 0. What This Means For You -->
+    <section class="project-section" id="takeaway">
+      <h2>What This Means For You</h2>
+      <p>
+        This project shows I can test whether new data actually improves a prediction, and report the answer plainly when it doesn't. Skills that matter for recruiters:
+      </p>
+      <ul class="skill-bullets">
+        <li><strong>Benchmarking against a strong baseline</strong> — Compared every model to the live market price, not just a naive guess, so the results show whether the modeling adds real value.</li>
+        <li><strong>Leakage-aware validation</strong> — Split games chronologically and tuned with 5-fold time-series cross-validation, so no model learned from games played after the ones it was tested on.</li>
+        <li><strong>Statistical rigor</strong> — Used paired bootstrap confidence intervals to separate real differences from noise.</li>
+        <li><strong>Model diagnosis</strong> — Used ablation, sensitivity, and failure analysis to explain why the extra features didn't help.</li>
+      </ul>
+      <p class="takeaway-note"><strong>Takeaway:</strong> I can tell a team when added data and complexity are worth it, and back up the answer when they aren't.</p>
+    </section>
+
+    <!-- 1. Overview -->
+    <section class="project-section" id="overview">
+      <h2>Project Overview</h2>
+      <p>
+        Prediction markets like Kalshi put a live price on who will win an NBA game. If that price already reflects everything in the box score, it is a hard baseline for any win-probability model to beat. If it doesn't, there are moments when the market is slow to react. This project tests which is true.
+      </p>
+      <p>
+        We combined team box scores from the NBA stats API with Kalshi market prices for the 2025–26 regular season at four checkpoints: pre-game and the end of the first, second, and third quarters. We then trained logistic regression, random forest, and k-nearest neighbors models on three feature sets (market price only, NBA stats only, and both) and compared them to the raw market price. A separate clustering analysis looked at how Kalshi's accuracy varies across types of games.
+      </p>
+      <p>
+        This was a three-person team project. I led the supervised learning analysis: model training and tuning, significance testing, and the ablation, sensitivity, and failure analyses.
+      </p>
+
+      <div class="project-tags" style="margin: 24px 0 6px;">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">nba_api</span>
+        <span class="tag">Kalshi API</span>
+        <span class="tag">Logistic Regression</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">k-Nearest Neighbors</span>
+        <span class="tag">Time-Series Cross-Validation</span>
+        <span class="tag">Bootstrap Testing</span>
+        <span class="tag">Clustering</span>
+        <span class="tag">Feature Engineering</span>
+      </div>
+      <p style="font-size: 0.82rem; color: #999; margin-top: 6px; margin-bottom: 0;">Skills demonstrated in this project</p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="number">1,141</div>
+          <div class="label">NBA games modeled (2025–26 regular season)</div>
+        </div>
+        <div class="stat">
+          <div class="number">4</div>
+          <div class="label">Checkpoints per game: pre-game and end of Q1, Q2, Q3</div>
+        </div>
+        <div class="stat">
+          <div class="number">36</div>
+          <div class="label">Model configurations tuned and compared</div>
+        </div>
+        <div class="stat">
+          <div class="number">0 of 12</div>
+          <div class="label">Tests where adding NBA stats significantly improved on the market price</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main Takeaways -->
+    <section class="project-section" id="takeaways">
+      <h2>Main Takeaways</h2>
+      <p>
+        Models were scored mainly on Brier score, the average squared gap between the predicted win probability and the actual result. Lower is better.
+      </p>
+
+      <div class="viz-block">
+        <ul class="insight-list">
+          <li>
+            <strong>The market price was the strongest predictor at every checkpoint.</strong>
+            In cross-validation, no model beat the raw Kalshi price. The closest models used only that price and landed within 0.001 to 0.003 of it. Predictions also sharpened as games went on, with the market's Brier score falling from 0.213 pre-game to 0.126 by the end of the third quarter.
+          </li>
+        </ul>
+        <span class="viz-label">Cross-Validated Performance &nbsp;·&nbsp; By Feature Set and Checkpoint</span>
+        <img src="../assets/img/kalshi-cv-performance.png" class="screenshot" alt="Line charts comparing cross-validated Brier scores of three models against the Kalshi market at four checkpoints, for three feature sets" />
+      </div>
+
+      <div class="viz-block">
+        <ul class="insight-list">
+          <li>
+            <strong>Adding NBA stats never significantly improved predictions.</strong>
+            Across 12 test-set comparisons on 287 held-out games, adding box-score stats to the market price produced no significant improvement and made predictions significantly worse in 6. This suggests the price already reflects the score and each team's recent form.
+          </li>
+        </ul>
+        <span class="viz-label">Paired Bootstrap &nbsp;·&nbsp; Effect of Adding NBA Stats, 95% Confidence Intervals</span>
+        <img src="../assets/img/kalshi-combined-vs-price-only.png" class="screenshot" alt="Confidence interval plot showing the change in Brier score from adding NBA stats to the Kalshi price, for each model and checkpoint" />
+      </div>
+
+      <div class="viz-block">
+        <ul class="insight-list">
+          <li>
+            <strong>Models used the in-game stats, but the information was redundant.</strong>
+            By the end of the third quarter, score margin and field-goal percentage each carried more than half the weight of the market price in the combined logistic regression. Test-set predictions still didn't improve, so whatever those stats captured was likely already priced in.
+          </li>
+        </ul>
+        <span class="viz-label">Feature Importance &nbsp;·&nbsp; Weight Relative to the Kalshi Price</span>
+        <img src="../assets/img/kalshi-relative-coefficients.png" class="screenshot" alt="Heatmap of logistic regression coefficients relative to the Kalshi price coefficient at each checkpoint" />
+      </div>
+
+      <div class="viz-block">
+        <ul class="insight-list">
+          <li>
+            <strong>Close games start as a coin flip, then the market catches up.</strong>
+            In closely matched games, Kalshi picked the winner 53% of the time before tip-off and 83% by the end of the third quarter. In games with a clear favorite, accuracy moved only from 84% to 88%.
+          </li>
+        </ul>
+        <span class="viz-label">Market Accuracy &nbsp;·&nbsp; By Pre-Game Favorite Strength</span>
+        <img src="../assets/img/kalshi-accuracy-by-favorite.png" class="screenshot" alt="Grouped bar chart of Kalshi accuracy at four checkpoints for closely matched, moderate favorite, and clear favorite games" />
+      </div>
+
+    </section>
+
+    <!-- 3. Limitations -->
+    <section class="project-section" id="limitations">
+      <h2>Limitations &amp; Next Steps</h2>
+      <p>
+        The results cover one season, with about 850 games available for training, so they may not hold in other years. Next steps would be to add more seasons, include injury and team-strength features, and check prices more often than once per quarter to see whether the market briefly lags the game.
+      </p>
+      <p>
+        The goal was to evaluate predictive accuracy, not to recommend bets.
+      </p>
+    </section>
+
+    <!-- 4. Deliverables -->
+    <section class="project-section page-end" id="deliverables">
+      <h2>Deliverables</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+        <a href="../assets/files/nba_kalshi_prediction_report.pdf" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border: 1px solid #eee; text-decoration: none; color: inherit;">
+          <div>
+            <h4 style="margin: 0 0 6px; color: #222; font-size: 1rem;">Full Report</h4>
+            <p style="margin: 0; font-size: 0.88rem; color: #777;">Complete written report covering data sources, feature engineering, supervised and unsupervised methods, failure analysis, and ethical considerations — PDF download</p>
+          </div>
+          <span style="font-size: 1.2rem; color: #222; margin-left: 20px;">↓</span>
+        </a>
+        <a href="https://github.com/runrmc/nba-kalshi-prediction" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border: 1px solid #eee; text-decoration: none; color: inherit;">
+          <div>
+            <h4 style="margin: 0 0 6px; color: #222; font-size: 1rem;">GitHub Repository</h4>
+            <p style="margin: 0; font-size: 0.88rem; color: #777;">Full project code including numbered notebooks, collected data, and visualizations</p>
+          </div>
+          <span style="font-size: 1.2rem; color: #222; margin-left: 20px;">→</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
