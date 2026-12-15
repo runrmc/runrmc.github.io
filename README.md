@@ -1,6 +1,6 @@
 # Hi, I'm Ryan McCurry
 
-Data scientist and analyst with a SaaS background and hands-on experience building full-stack analytics tools that turn complex data into actionable insights. Currently pursuing an MS in Applied Data Science (AI concentration) at the University of Michigan.
+Data scientist and analyst with a SaaS background and hands-on experience building full-stack analytics tools that turn complex data into actionable insights. Currently pursuing a Master of Applied Data Science (AI concentration) at the University of Michigan.
 
 ## Portfolio
 
